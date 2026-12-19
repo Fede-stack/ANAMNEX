@@ -8,7 +8,7 @@ examiner grades the diagnosis as correct or incorrect.
 ## Install
 
 ```bash
-pip install "anamnex @ https://github.com/<user>/anamnex/archive/refs/heads/main.zip"
+pip install "anamnex @ https://github.com/Fede-stack/ANAMNEX/archive/refs/heads/main.zip"
 ```
 
 In a notebook, use `%pip install ...` and restart the kernel. Extras: `anamnex[live,local] @ ...`
@@ -27,7 +27,7 @@ importing the package.
 
 ## Cases
 
-Download [`medcase.zip`](https://github.com/<user>/anamnex/raw/main/data/medcase.zip) and unzip it
+Download [`medcase.zip`](https://github.com/Fede-stack/ANAMNEX/raw/main/data/medcase.zip) and unzip it
 in your working folder (`./medcase/<case>/`).
 
 ## Benchmark
