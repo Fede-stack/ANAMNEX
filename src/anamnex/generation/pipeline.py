@@ -66,6 +66,13 @@ def write_case_report(case_dir, presentation, report, title=None, overwrite=Fals
     return path
 
 
+def _tidy(case_dir, keep_backups=False, keep_cost=False):
+    names = ([] if keep_backups else [_bm.F_REGISTRY_V1, _mt.F_REGISTRY_V2]) \
+        + ([] if keep_cost else [_bm.F_COST])
+    for name in names:
+        (Path(case_dir) / name).unlink(missing_ok=True)
+
+
 def _trigger_args(model, reasoning, temperature=None):
     return SimpleNamespace(model=model, max_tokens=4000, temperature=temperature,
                            reasoning=reasoning)
@@ -75,7 +82,7 @@ def generate_case(case_id, report, diagnosis, presentation="", out="medcase", ti
                   article_link=None, model=_bm.DEFAULT_MODEL, reasoning="minimal",
                   registry_model=_bm.DEFAULT_REGISTRY_MODEL, registry_reasoning="low",
                   temperature=None, max_tokens=32000, overwrite=False, move_trigger=True,
-                  prompts=None):
+                  prompts=None, keep_backups=False, keep_cost=False):
     """one case report -> one case folder."""
     _need_key()
     args = SimpleNamespace(out=Path(out), model=model, reasoning=reasoning,
@@ -94,21 +101,23 @@ def generate_case(case_id, report, diagnosis, presentation="", out="medcase", ti
                 case_dir, _trigger_args(registry_model, registry_reasoning, temperature),
                 overwrite=overwrite)
             res["moved_to_prior"] = moved
+    _tidy(case_dir, keep_backups, keep_cost)
     res["case_dir"] = str(case_dir)
     return res
 
 
 def generate_from_dataset(n=5, split="train", seed=42, pmcids=None, out="medcase",
                           workers=4, move_trigger=True, min_age=5, prompts=None,
-                          **build_kwargs):
+                          keep_backups=False, keep_cost=False, **build_kwargs):
     """cases from medcasereasoning, then case_report.md and move_trigger."""
     _need_key()
     with use_prompts(prompts):
         return _from_dataset(n, split, seed, pmcids, out, workers, move_trigger, min_age,
-                             build_kwargs)
+                             build_kwargs, keep_backups, keep_cost)
 
 
-def _from_dataset(n, split, seed, pmcids, out, workers, move_trigger, min_age, build_kwargs):
+def _from_dataset(n, split, seed, pmcids, out, workers, move_trigger, min_age, build_kwargs,
+                  keep_backups, keep_cost):
     results = _bm.run(n=n, split=split, seed=seed, pmcids=pmcids, out=out, workers=workers,
                       min_age=min_age, **build_kwargs) or []
     ok = [str(r["pmcid"]) for r in results if r["status"] in ("ok", "skipped")]
@@ -132,4 +141,6 @@ def _from_dataset(n, split, seed, pmcids, out, workers, move_trigger, min_age, b
                             print(f"{futs[fut]}: moved to the chart -> {moved}", flush=True)
                     except Exception as e:
                         print(f"{futs[fut]}: move_trigger error: {e}", flush=True)
+        for p in ok:
+            _tidy(Path(out) / _bm.safe_dirname(p), keep_backups, keep_cost)
     return results
