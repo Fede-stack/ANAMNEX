@@ -96,7 +96,7 @@ LOCAL_REASONING_MARKERS = [("<think>", "</think>"),                 # Qwen3/3.5,
 PATIENT_MODEL = "local:FritzStack/patient-qwen3.5-4b"      # fine-tuned simulated patient
 DOCTOR_MODEL = "openrouter:google/gemma-4-31b-it"
 DATA_MODEL = "openrouter:google/gemma-4-31b-it"
-EXAMINER_MODEL = "openrouter:google/gemini-3.1-flash-lite"
+EXAMINER_MODEL = "openrouter:google/gemini-3.5-flash-lite"
 SUPERVISOR_MODEL = None        # the attending in the "doctor_in_training" scenario (set_models)
 # Fine-tuned records clerk, distilled from Gemini (see FT_CLERK_PROMPT). None = the generic clerk
 # (DATA_MODEL with CLERK_PROMPT). DATA_MODEL is still used for everything else (demographics, ...).
