@@ -48,7 +48,7 @@ Models are prefixed with their back end: `openrouter:`, `hf:`, `genai:`, `local:
 | doctor | `openrouter:google/gemma-4-31b-it` | 0.7 |
 | patient | `local:FritzStack/anamnex_patient` | 0.7 |
 | clerk | `local:FritzStack/anamnex_clerk` | 0 |
-| examiner | `openrouter:google/gemini-3.1-flash-lite` | 0 |
+| examiner | `openrouter:google/gemini-3.5-flash-lite` | 0 |
 | data (generic clerk) | `openrouter:google/gemini-3.8-flash` | 0 |
 
 Override with `patient=`, `clerk=` (`None` for the generic clerk), `examiner=`, `temperature=`.
