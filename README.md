@@ -132,7 +132,6 @@ anamnex build-doctor-dataset "results_standard_*.json" --out doctor_sft
 anamnex train-doctor --nproc 4 --data doctor_sft --hub-repo anamnex-doctor-gemma-4-e2b
 ```
 
-Details, options and how to follow a run: [docs/finetuning-doctor.md](docs/finetuning-doctor.md).
 Keep the arena's test cases out of the training data (`exclude_cases`, listed as the `case`
 field of the results, e.g. `medcase/PMC1910601`).
 
