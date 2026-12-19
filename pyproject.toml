@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "anamnex"
+version = "0.1.0"
+description = "Diagnostic arena: LLM physicians interview a simulated patient and are graded on the diagnosis"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["requests"]
+
+[project.optional-dependencies]
+generation = ["datasets", "pandas"]
+local = ["torch", "transformers", "accelerate", "pillow"]
+genai = ["google-genai", "google-auth"]
+live = ["gradio>=5"]
+finetuning = ["torch", "transformers>=5.3", "peft>=0.22", "accelerate", "huggingface_hub",
+              "safetensors"]
+all = ["datasets", "pandas", "torch", "transformers", "accelerate", "pillow",
+       "google-genai", "google-auth", "gradio>=5", "peft>=0.22", "huggingface_hub",
+       "safetensors"]
+
+[project.scripts]
+anamnex = "anamnex.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
