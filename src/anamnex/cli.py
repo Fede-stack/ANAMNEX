@@ -33,7 +33,8 @@ def cmd_generate(a):
                         presentation=_read(a.presentation) if a.presentation else "",
                         out=a.out, title=a.title, model=a.model, registry_model=a.registry_model,
                         overwrite=a.overwrite, move_trigger=not a.no_move_trigger,
-                        temperature=a.temperature, prompts=_prompts(a.prompt))
+                        temperature=a.temperature, prompts=_prompts(a.prompt),
+                        keep_backups=a.keep_backups, keep_cost=a.keep_cost)
     print(json.dumps({k: v for k, v in res.items() if k != "calls"}, indent=2))
 
 
@@ -42,7 +43,8 @@ def cmd_generate_dataset(a):
     generate_from_dataset(n=a.n, split=a.split, seed=a.seed, pmcids=a.pmcids, out=a.out,
                           workers=a.workers, move_trigger=not a.no_move_trigger,
                           model=a.model, registry_model=a.registry_model,
-                          temperature=a.temperature, prompts=_prompts(a.prompt))
+                          temperature=a.temperature, prompts=_prompts(a.prompt),
+                          keep_backups=a.keep_backups, keep_cost=a.keep_cost)
 
 
 def cmd_build_medcase(a):
@@ -142,6 +144,8 @@ def main(argv=None):
     g.add_argument("--registry-model", default="google/gemini-3.8-flash")
     g.add_argument("--overwrite", action="store_true")
     g.add_argument("--no-move-trigger", action="store_true")
+    g.add_argument("--keep-backups", action="store_true", help="keep finding_registry_to.v1/v2.json")
+    g.add_argument("--keep-cost", action="store_true", help="keep generation_cost.json")
     g.add_argument("--temperature", type=float, help="temperature of every generation call")
     g.add_argument("--prompt", action="append", metavar="NAME=FILE",
                    help="replace a prompt: script, registry, presentation, trigger")
@@ -157,6 +161,8 @@ def main(argv=None):
     d.add_argument("--model", default="google/gemini-3.5-flash-lite")
     d.add_argument("--registry-model", default="google/gemini-3.8-flash")
     d.add_argument("--no-move-trigger", action="store_true")
+    d.add_argument("--keep-backups", action="store_true", help="keep finding_registry_to.v1/v2.json")
+    d.add_argument("--keep-cost", action="store_true", help="keep generation_cost.json")
     d.add_argument("--temperature", type=float, help="temperature of every generation call")
     d.add_argument("--prompt", action="append", metavar="NAME=FILE",
                    help="replace a prompt: script, registry, presentation, trigger")
